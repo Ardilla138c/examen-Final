@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Usuarios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Registro</h1>
+  <nav class="menu">
+    <ul>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="usuarios.html">Usuarios</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+  <h2>Formulario de Registro</h2>
+  <form id="formRegistro">
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="email" id="correo" placeholder="Correo electrónico">
+    <input type="password" id="password" placeholder="Contraseña">
+    <select id="genero">
+      <option value="">Seleccione su género</option>
+      <option value="Femenino">Femenino</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Otro">Otro</option>
+    </select>
+    <button type="submit">Registrar</button>
+  </form>
+  <p id="mensaje"></p>
+</section>
+
+<script>
+const form = document.getElementById("formRegistro");
+const mensaje = document.getElementById("mensaje");
+
+// Traer usuarios existentes
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const nombre = document.getElementById("nombre").value.trim();
+  const correo = document.getElementById("correo").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const genero = document.getElementById("genero").value;
+
+  // Validaciones
+  if (!nombre || !correo || !password || !genero) {
+    mensaje.textContent = "⚠️ Todos los campos son obligatorios.";
+    mensaje.style.color = "red";
+    return;
+  }
+
+  if (!correo.includes("@")) {
+    mensaje.textContent = "⚠️ El correo debe tener @.";
+    mensaje.style.color = "red";
+    return;
+  }
+
+  if (password.length < 6) {
+    mensaje.textContent = "⚠️ La contraseña debe tener al menos 6 caracteres.";
+    mensaje.style.color = "red";
+    return;
+  }
+
+  // Guardar usuario
+  usuarios.push({nombre, correo, genero});
+  localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+  mensaje.textContent = "✅ Usuario registrado correctamente.";
+  mensaje.style.color = "green";
+
+  form.reset();
+});
+</script>
+</body>
+</html>

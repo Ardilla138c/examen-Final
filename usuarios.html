@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios Registrados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>👥 Lista de Usuarios Registrados</h1>
+  <nav class="menu">
+    <ul>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="usuarios.html">Usuarios</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Género</th>
+      </tr>
+    </thead>
+    <tbody id="tablaUsuarios"></tbody>
+  </table>
+  <p id="contador"></p>
+</section>
+
+<script>
+  const tabla = document.getElementById("tablaUsuarios");
+  const contador = document.getElementById("contador");
+
+  // Obtener usuarios desde localStorage
+  const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+  function mostrarUsuarios() {
+    tabla.innerHTML = ""; // Limpiar tabla
+
+    if (usuarios.length === 0) {
+      tabla.innerHTML = "<tr><td colspan='3'>No hay usuarios registrados.</td></tr>";
+    } else {
+      usuarios.forEach(u => {
+        tabla.innerHTML += `<tr><td>${u.nombre}</td><td>${u.correo}</td><td>${u.genero}</td></tr>`;
+      });
+    }
+
+    contador.textContent = `Total de usuarios: ${usuarios.length}`;
+  }
+
+  // Llamar a la función al cargar
+  mostrarUsuarios();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* 🌐 ESTILO GENERAL */
+body {
+  font-family: Arial, sans-serif; /* Tipografía profesional */
+  background-color: #f4f6fa;      /* Fondo claro */
+  color: #333;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🔹 ENCABEZADO Y MENÚ */
+header {
+  background-color: #0078d4;
+  color: white;
+  padding: 10px 0;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* 🔹 BOTÓN MENÚ (solo visible en celular) */
+#btnMenu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* 🔹 SECCIONES GENERALES */
+section {
+  background-color: white;
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  color: #0078d4;
+}
+
+/* 🔹 FORMULARIO */
+input, select, button {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #005ea6;
+}
+
+#mensaje {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* 🔹 TABLA DE USUARIOS */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+
+th {
+  background-color: #0078d4;
+  color: white;
+}
+
+/* 📱 DISEÑO RESPONSIVO */
+@media (max-width: 600px) {
+  section {
+    width: 95%;
+  }
+
+  /* Menú colapsable */
+  .menu ul {
+    display: none;
+    flex-direction: column;
+    background-color: #0078d4;
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+  }
+
+  #btnMenu {
+    display: block; 
+  }
+
+  .menu ul.mostrar {
+    display: flex; /
+  }
+}
